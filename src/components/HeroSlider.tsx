@@ -9,7 +9,7 @@ const slides = [{
   image: hero1,
   title: "Bâtir un Avenir Meilleur",
   subtitle: "Pour les communautés de l'Est du Congo",
-  description: "Ensemble, nous œuvrons pour le développement durable et la paix dans la région du Sud-Kivu"
+  description: "Ensemble, nous œuvrons pour le développement durable et la paix"
 }, {
   image: hero2,
   title: "Paix et Réconciliation",
