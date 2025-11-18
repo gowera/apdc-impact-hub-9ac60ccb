@@ -34,7 +34,7 @@ const Blog = () => {
       try {
         setLoading(true);
         const response = await fetch(
-          "https://totalementactus.net/wp-json/wp/v2/posts?_embed&per_page=9"
+          "https://apdc-asbl.org/wp-json/wp/v2/posts?_embed&per_page=9"
         );
         
         if (!response.ok) {
