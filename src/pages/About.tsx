@@ -69,7 +69,7 @@ const About = () => {
                 <p className="text-muted-foreground">
                   Promouvoir la paix, les droits humains et le développement communautaire durable 
                   à travers des interventions ciblées dans les domaines de l'éducation, la santé, 
-                  la protection, et l'autonomisation économique des populations vulnérables du Sud-Kivu.
+                  la protection, et l'autonomisation économique des populations vulnérables.
                 </p>
               </CardContent>
             </Card>
