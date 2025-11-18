@@ -62,7 +62,7 @@ const ArticleDetail = () => {
     const fetchArticle = async () => {
       try {
         setLoading(true);
-        const response = await fetch(`https://totalementactus.net/wp-json/wp/v2/posts?slug=${slug}&_embed`);
+        const response = await fetch(`https://apdc-asbl.org/wp-json/wp/v2/posts?slug=${slug}&_embed`);
         if (!response.ok) {
           throw new Error("Article non trouvé");
         }
@@ -79,7 +79,7 @@ const ArticleDetail = () => {
     };
     const fetchCategories = async () => {
       try {
-        const response = await fetch("https://totalementactus.net/wp-json/wp/v2/categories?per_page=10");
+        const response = await fetch("https://apdc-asbl.org/wp-json/wp/v2/categories?per_page=10");
         if (response.ok) {
           const data = await response.json();
           setCategories(data);
@@ -314,7 +314,7 @@ const ArticleDetail = () => {
                   <CardContent className="p-6">
                     <h3 className="text-lg font-semibold mb-4">Catégories</h3>
                     <div className="space-y-2">
-                      {categories.map(category => <a key={category.id} href={`https://totalementactus.net/category/${category.slug}`} target="_blank" rel="noopener noreferrer" className="flex items-center justify-between py-2 px-3 rounded hover:bg-muted transition-colors text-sm">
+                      {categories.map(category => <a key={category.id} href={`https://apdc-asbl.org/category/${category.slug}`} target="_blank" rel="noopener noreferrer" className="flex items-center justify-between py-2 px-3 rounded hover:bg-muted transition-colors text-sm">
                           <span className="text-foreground">{category.name}</span>
                           <span className="text-muted-foreground text-xs">({category.count})</span>
                         </a>)}
