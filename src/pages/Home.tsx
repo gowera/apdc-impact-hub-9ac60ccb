@@ -101,7 +101,7 @@ const Home = () => {
               Nos Domaines d'Intervention
             </h2>
             <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-              Nous intervenons dans plusieurs domaines clés pour améliorer la vie des communautés du Sud-Kivu.
+              Nous intervenons dans plusieurs domaines clés pour améliorer la vie des communautés.
             </p>
           </div>
 
