@@ -39,7 +39,7 @@ const HeroSlider = () => {
     setIsAutoPlaying(false);
     setCurrentSlide(prev => (prev - 1 + slides.length) % slides.length);
   };
-  return <div className="relative h-[600px] md:h-[700px] overflow-hidden">
+  return <div className="relative h-[calc(100vh-4.5rem)] overflow-hidden">
       {slides.map((slide, index) => <div key={index} className={`absolute inset-0 transition-opacity duration-1000 ${index === currentSlide ? "opacity-100" : "opacity-0"}`}>
           <div className="absolute inset-0">
             <img src={slide.image} alt={slide.title} className="w-full h-full object-cover" />
@@ -47,7 +47,7 @@ const HeroSlider = () => {
           </div>
 
           <div className="relative h-full container mx-auto px-4 flex items-center">
-            <div className="max-w-2xl text-white animate-fade-in-left rounded-none px-[50px]">
+            <div className="max-w-2xl text-white animate-fade-in-left px-4 md:px-[50px] py-8 md:py-0">
               <p className="text-accent font-semibold mb-2 text-lg">
                 {slide.subtitle}
               </p>
@@ -57,14 +57,14 @@ const HeroSlider = () => {
               <p className="text-lg md:text-xl mb-8 text-gray-200 text-balance">
                 {slide.description}
               </p>
-              <div className="flex flex-wrap gap-4">
-                <NavLink to="/donate">
-                  <Button size="lg" className="bg-primary hover:bg-primary/90 text-primary-foreground">
+              <div className="flex flex-col sm:flex-row gap-4">
+                <NavLink to="/donate" className="w-full sm:w-auto">
+                  <Button size="lg" className="w-full sm:w-auto bg-primary hover:bg-primary/90 text-primary-foreground">
                     Soutenir Notre Mission
                   </Button>
                 </NavLink>
-                <NavLink to="/about">
-                  <Button size="lg" variant="outline" className="border-white text-white hover:bg-white hover:text-primary bg-transparent">
+                <NavLink to="/about" className="w-full sm:w-auto">
+                  <Button size="lg" variant="outline" className="w-full sm:w-auto border-white text-white hover:bg-white hover:text-primary bg-transparent">
                     En Savoir Plus
                   </Button>
                 </NavLink>
