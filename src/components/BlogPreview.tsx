@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
 import { Card, CardContent } from "./ui/card";
-import { Calendar, ExternalLink } from "lucide-react";
+import { Calendar, ArrowRight } from "lucide-react";
 import { Button } from "./ui/button";
 
 interface BlogPost {
@@ -8,6 +9,7 @@ interface BlogPost {
   title: { rendered: string };
   excerpt: { rendered: string };
   date: string;
+  slug: string;
   link: string;
   _embedded?: {
     "wp:featuredmedia"?: Array<{
@@ -113,16 +115,12 @@ const BlogPreview = () => {
                 {stripHtml(post.excerpt.rendered)}
               </p>
               
-              <a
-                href={post.link}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
+              <Link to={`/blog/${post.slug}`}>
                 <Button variant="outline" size="sm" className="w-full group">
-                  Lire la suite
-                  <ExternalLink size={14} className="ml-2 group-hover:translate-x-1 transition-transform" />
+                  Lire l'article
+                  <ArrowRight size={14} className="ml-2 group-hover:translate-x-1 transition-transform" />
                 </Button>
-              </a>
+              </Link>
             </CardContent>
           </Card>
         );

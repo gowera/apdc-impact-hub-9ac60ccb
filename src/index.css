@@ -120,6 +120,108 @@ All colors MUST be HSL.
   }
 }
 
+/* WordPress Content Styles */
+.article-content {
+  @apply text-foreground;
+}
+
+.article-content p {
+  @apply mb-6 leading-relaxed text-base;
+}
+
+.article-content h1,
+.article-content h2,
+.article-content h3,
+.article-content h4,
+.article-content h5,
+.article-content h6 {
+  @apply font-bold text-foreground mt-8 mb-4;
+}
+
+.article-content h1 {
+  @apply text-3xl;
+}
+
+.article-content h2 {
+  @apply text-2xl;
+}
+
+.article-content h3 {
+  @apply text-xl;
+}
+
+.article-content h4 {
+  @apply text-lg;
+}
+
+.article-content ul,
+.article-content ol {
+  @apply mb-6 pl-6;
+}
+
+.article-content ul {
+  @apply list-disc;
+}
+
+.article-content ol {
+  @apply list-decimal;
+}
+
+.article-content li {
+  @apply mb-2;
+}
+
+.article-content blockquote {
+  @apply border-l-4 border-primary pl-4 italic my-6 text-muted-foreground;
+}
+
+.article-content a {
+  @apply text-primary hover:underline;
+}
+
+.article-content img {
+  @apply rounded-lg my-6 w-full h-auto;
+}
+
+.article-content strong,
+.article-content b {
+  @apply font-bold;
+}
+
+.article-content em,
+.article-content i {
+  @apply italic;
+}
+
+.article-content code {
+  @apply bg-muted px-2 py-1 rounded text-sm;
+}
+
+.article-content pre {
+  @apply bg-muted p-4 rounded-lg overflow-x-auto mb-6;
+}
+
+.article-content pre code {
+  @apply bg-transparent p-0;
+}
+
+.article-content table {
+  @apply w-full border-collapse mb-6;
+}
+
+.article-content th,
+.article-content td {
+  @apply border border-border px-4 py-2;
+}
+
+.article-content th {
+  @apply bg-muted font-semibold;
+}
+
+.article-content hr {
+  @apply my-8 border-border;
+}
+
 @layer utilities {
   .gradient-primary {
     background: var(--gradient-primary);
