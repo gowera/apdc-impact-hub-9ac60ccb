@@ -215,7 +215,7 @@ const Programs = () => {
               Rejoignez Notre Mission
             </h2>
             <p className="text-lg text-muted-foreground mb-8">
-              Ensemble, nous pouvons faire une différence durable dans la vie des communautés du Sud-Kivu. 
+              Ensemble, nous pouvons faire une différence durable dans la vie des communautés. 
               Votre soutien compte.
             </p>
             <div className="flex flex-wrap gap-4 justify-center">
