@@ -53,7 +53,7 @@ const Home = () => {
       <Navigation />
       
       {/* Hero Slider */}
-      <div className="mt-20">
+      <div className="mt-[4.5rem]">
         <HeroSlider />
       </div>
 
