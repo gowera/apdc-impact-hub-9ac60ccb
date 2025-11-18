@@ -339,7 +339,7 @@ const ArticleDetail = () => {
             </div>
 
             {/* Sidebar */}
-            <aside className="space-y-6">
+            <aside className="lg:sticky lg:top-24 lg:self-start space-y-6 lg:max-h-[calc(100vh-7rem)] lg:overflow-y-auto">{/* Using scroll-area component */}
               {/* Contact Info */}
               <Card>
                 <CardContent className="p-6">
