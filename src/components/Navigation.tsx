@@ -29,13 +29,13 @@ const Navigation = () => {
             </div>
           </NavLink>
 
-          {/* Desktop Navigation */}
-          <div className="hidden md:flex items-center gap-6 lg:gap-8">
+          {/* Desktop Navigation (Large screens only) */}
+          <div className="hidden lg:flex items-center gap-8">
             {navLinks.map((link) => (
               <NavLink
                 key={link.to}
                 to={link.to}
-                className="text-foreground hover:text-primary transition-colors font-medium text-sm lg:text-base"
+                className="text-foreground hover:text-primary transition-colors font-medium text-base"
                 activeClassName="text-primary"
               >
                 {link.label}
@@ -49,9 +49,15 @@ const Navigation = () => {
             </NavLink>
           </div>
 
-          {/* Mobile Menu Buttons */}
-          <div className="md:hidden flex items-center gap-2">
+          {/* Tablet/Mobile Menu Buttons */}
+          <div className="lg:hidden flex items-center gap-2">
             <ThemeToggle />
+            {/* Donate button visible on tablet, hidden on mobile */}
+            <NavLink to="/donate" className="hidden md:block">
+              <Button className="bg-primary hover:bg-primary/90 text-primary-foreground">
+                Faire un Don
+              </Button>
+            </NavLink>
             <button
               onClick={() => setIsOpen(!isOpen)}
               className="p-2 text-foreground"
@@ -62,9 +68,9 @@ const Navigation = () => {
           </div>
         </div>
 
-        {/* Mobile Navigation */}
+        {/* Mobile/Tablet Navigation */}
         {isOpen && (
-          <div className="md:hidden py-4 space-y-3 animate-fade-in">
+          <div className="lg:hidden py-4 space-y-3 animate-fade-in">
             {navLinks.map((link) => (
               <NavLink
                 key={link.to}
@@ -76,7 +82,8 @@ const Navigation = () => {
                 {link.label}
               </NavLink>
             ))}
-            <NavLink to="/donate" onClick={() => setIsOpen(false)}>
+            {/* Donate button only in mobile menu (hidden on tablet since it's outside) */}
+            <NavLink to="/donate" onClick={() => setIsOpen(false)} className="md:hidden">
               <Button className="w-full bg-primary hover:bg-primary/90 text-primary-foreground mt-2">
                 Faire un Don
               </Button>
