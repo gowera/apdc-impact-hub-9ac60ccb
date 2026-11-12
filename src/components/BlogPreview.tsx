@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { Card, CardContent } from "./ui/card";
 import { Calendar, ArrowRight } from "lucide-react";
 import { Button } from "./ui/button";
+import { fetchWordPress } from "@/lib/wordpress";
 
 interface BlogPost {
   id: number;
@@ -22,19 +23,15 @@ interface BlogPost {
 const BlogPreview = () => {
   const [posts, setPosts] = useState<BlogPost[]>([]);
   const [loading, setLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
     const fetchPosts = async () => {
       try {
-        const response = await fetch(
-          "https://apdc-asbl.org/wp-json/wp/v2/posts?_embed&per_page=3"
-        );
-        
-        if (response.ok) {
-          const data = await response.json();
-          setPosts(data);
-        }
+        const data = await fetchWordPress<BlogPost>("posts", { per_page: 3 });
+        setPosts(data);
       } catch (err) {
+        setError(err instanceof Error ? err.message : "Impossible de charger les articles.");
         console.error("Error fetching blog posts:", err);
       } finally {
         setLoading(false);
@@ -79,7 +76,7 @@ const BlogPreview = () => {
   if (posts.length === 0) {
     return (
       <div className="col-span-3 text-center py-12">
-        <p className="text-muted-foreground">Aucun article disponible pour le moment</p>
+        <p className={error ? "text-destructive" : "text-muted-foreground"}>{error || "Aucun article disponible pour le moment"}</p>
       </div>
     );
   }

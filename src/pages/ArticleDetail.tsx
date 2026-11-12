@@ -9,6 +9,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { toast } from "sonner";
+import { fetchWordPress } from "@/lib/wordpress";
 interface BlogPost {
   id: number;
   title: {
@@ -62,11 +63,8 @@ const ArticleDetail = () => {
     const fetchArticle = async () => {
       try {
         setLoading(true);
-        const response = await fetch(`https://apdc-asbl.org/wp-json/wp/v2/posts?slug=${slug}&_embed`);
-        if (!response.ok) {
-          throw new Error("Article non trouvé");
-        }
-        const data = await response.json();
+        setError(null);
+        const data = await fetchWordPress<BlogPost>("posts", { slug });
         if (data.length === 0) {
           throw new Error("Article non trouvé");
         }
@@ -79,11 +77,8 @@ const ArticleDetail = () => {
     };
     const fetchCategories = async () => {
       try {
-        const response = await fetch("https://apdc-asbl.org/wp-json/wp/v2/categories?per_page=10");
-        if (response.ok) {
-          const data = await response.json();
-          setCategories(data);
-        }
+        const data = await fetchWordPress<Category>("categories", { per_page: 10 });
+        setCategories(data);
       } catch (err) {
         console.error("Error fetching categories:", err);
       }
