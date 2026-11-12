@@ -5,6 +5,7 @@ import Footer from "@/components/Footer";
 import { Card, CardContent } from "@/components/ui/card";
 import { Calendar, User, ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { fetchWordPress } from "@/lib/wordpress";
 
 interface BlogPost {
   id: number;
@@ -33,15 +34,7 @@ const Blog = () => {
     const fetchPosts = async () => {
       try {
         setLoading(true);
-        const response = await fetch(
-          "https://apdc-asbl.org/wp-json/wp/v2/posts?_embed&per_page=9"
-        );
-        
-        if (!response.ok) {
-          throw new Error("Erreur lors du chargement des articles");
-        }
-        
-        const data = await response.json();
+        const data = await fetchWordPress<BlogPost>("posts", { per_page: 9 });
         setPosts(data);
       } catch (err) {
         setError(err instanceof Error ? err.message : "Une erreur est survenue");
