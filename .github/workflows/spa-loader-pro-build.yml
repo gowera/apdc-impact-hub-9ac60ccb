@@ -64,6 +64,7 @@ jobs:
           NODE_ENV: production
           SPA_LOADER_BASE_PATH: ${{ github.event.inputs.base_path || github.event.client_payload.base_path || '/' }}
           VITE_BASE_PATH: ${{ github.event.inputs.base_path || github.event.client_payload.base_path || '/' }}
+          VITE_ASSET_BASE_PATH: /wp-content/uploads/spa-loader-pro/apdc-impact-hub-9ac60ccb
           BASE_URL: ${{ github.event.inputs.base_path || github.event.client_payload.base_path || '/' }}
           PUBLIC_URL: ${{ github.event.inputs.base_path || github.event.client_payload.base_path || '/' }}
         run: |

@@ -13,13 +13,14 @@ import Donate from "./pages/Donate";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
+const routerBasename = `/${(import.meta.env.VITE_BASE_PATH || "").split("/").filter(Boolean).join("/")}`;
 
 const App = () => (
   <QueryClientProvider client={queryClient}>
     <TooltipProvider>
       <Toaster />
       <Sonner />
-      <BrowserRouter basename={import.meta.env.BASE_URL}>
+      <BrowserRouter basename={routerBasename}>
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/about" element={<About />} />

@@ -23,7 +23,7 @@ const Navigation = () => {
           {/* Logo */}
           <NavLink to="/" className="flex items-center gap-3">
             <img src={logo} alt="APDC Logo" className="h-14 w-14 object-contain" />
-            <div className="hidden md:block">
+            <div className="hidden sm:block">
               <div className="font-bold text-lg text-foreground">APDC</div>
               <div className="text-xs text-muted-foreground">Actions pour la Paix</div>
             </div>

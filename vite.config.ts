@@ -7,9 +7,10 @@ import { componentTagger } from "lovable-tagger";
 export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, process.cwd(), "");
   const basePath = env.VITE_BASE_PATH?.trim().split("/").filter(Boolean).join("/");
+  const assetBasePath = env.VITE_ASSET_BASE_PATH?.trim().replace(/\/+$/, "");
 
   return {
-    base: basePath ? `/${basePath}/` : "/",
+    base: assetBasePath ? `${assetBasePath}/` : basePath ? `/${basePath}/` : "/",
     server: {
       host: "::",
       port: 8080,

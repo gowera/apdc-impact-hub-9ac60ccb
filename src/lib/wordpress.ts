@@ -1,20 +1,17 @@
 export async function fetchWordPress<T>(resource: "posts" | "categories", params: { per_page?: number; slug?: string } = {}): Promise<T[]> {
-  const url = new URL(`${import.meta.env.VITE_SUPABASE_URL}/functions/v1/wordpress-proxy`);
-  url.searchParams.set("resource", resource);
+  const url = new URL(`/wp-json/wp/v2/${resource}`, window.location.origin);
+  if (resource === "posts") url.searchParams.set("_embed", "1");
   for (const [key, value] of Object.entries(params)) {
     if (value !== undefined) url.searchParams.set(key, String(value));
   }
   try {
     const response = await fetch(url, {
-      headers: {
-        Accept: "application/json",
-        apikey: import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY,
-      },
+      headers: { Accept: "application/json" },
       signal: AbortSignal.timeout(25000),
     });
     if (!response.headers.get("content-type")?.includes("json")) {
       throw new Error(
-        `Le service d’articles a renvoyé une réponse invalide (HTTP ${response.status}). Vérifiez le déploiement de la fonction Supabase wordpress-proxy.`,
+        `L’API REST WordPress a renvoyé une réponse invalide (HTTP ${response.status}).`,
       );
     }
     const data = await response.json();
