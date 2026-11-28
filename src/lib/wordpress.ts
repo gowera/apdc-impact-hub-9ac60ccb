@@ -5,7 +5,18 @@ export async function fetchWordPress<T>(resource: "posts" | "categories", params
     if (value !== undefined) url.searchParams.set(key, String(value));
   }
   try {
-    const response = await fetch(url, { signal: AbortSignal.timeout(25000) });
+    const response = await fetch(url, {
+      headers: {
+        Accept: "application/json",
+        apikey: import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY,
+      },
+      signal: AbortSignal.timeout(25000),
+    });
+    if (!response.headers.get("content-type")?.includes("json")) {
+      throw new Error(
+        `Le service d’articles a renvoyé une réponse invalide (HTTP ${response.status}). Vérifiez le déploiement de la fonction Supabase wordpress-proxy.`,
+      );
+    }
     const data = await response.json();
     if (!response.ok || !Array.isArray(data)) {
       throw new Error(data?.error || "Impossible de charger les articles pour le moment.");
